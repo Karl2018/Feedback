@@ -1,6 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Feedback</string>
-    <string name="msg_sending_email">Sending email...</string>
-    <string name="msg_email_sent_successfully">Your message was sent successfully.</string>
-    <string name="msg_error_sending_email">Error sending email, check your connection</string>
+
+    <string name="question">How was your experience today?</string>
+    <string name="tap_a_face">Tap a face to tell us</string>
+    <string name="happy">Happy</string>
+    <string name="sad">Unhappy</string>
+    <string name="thank_you">Thank you for your feedback</string>
+    <string name="save_failed">Sorry, your feedback could not be saved</string>
+
+    <string name="comment_title_happy">Great! What went well?</string>
+    <string name="comment_title_sad">Sorry about that. What went wrong?</string>
+    <string name="comment_hint">Comment (optional)</string>
+    <string name="comment_privacy">Please don\'t include names or personal details.</string>
+    <string name="skip">Skip</string>
+    <string name="send">Send</string>
+
+    <string name="results">Staff results</string>
+    <string name="unlock_reason">Unlock to see feedback results</string>
+    <string name="lock_needed">Set a screen lock on this device to use staff results</string>
+    <string name="satisfaction">%1$d%% satisfied</string>
+    <string name="no_feedback">No feedback yet</string>
+    <string name="totals">%1$d happy, %2$d unhappy</string>
+    <string name="recent_comments">Recent comments</string>
+    <string name="no_comments">No comments yet</string>
+    <string name="comment_row">%1$s: %2$s</string>
+    <string name="export">Export CSV</string>
+    <string name="export_failed">Could not create the export</string>
+    <string name="delete_all">Delete all</string>
+    <string name="delete_confirm">Delete all feedback from this device? This can\'t be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
 </resources>
