@@ -113,7 +113,7 @@ public class AppTest {
                 shadowOf(activity.getSystemService(KeyguardManager.class)).setIsKeyguardSecure(true);
                 toolbar.getMenu().performIdentifierAction(R.id.action_results, 0);
                 Intent confirm = shadowOf(activity).getNextStartedActivityForResult().intent;
-                assertEquals(KeyguardManager.ACTION_CONFIRM_DEVICE_CREDENTIAL, confirm.getAction());
+                assertEquals("android.app.action.CONFIRM_DEVICE_CREDENTIAL", confirm.getAction());
 
                 shadowOf(activity).receiveResult(confirm, Activity.RESULT_CANCELED, null);
                 assertNull("Failed unlock, no results", shadowOf(activity).getNextStartedActivity());
