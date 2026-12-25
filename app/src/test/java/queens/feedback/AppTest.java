@@ -11,6 +11,7 @@ import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Looper;
 import android.widget.TextView;
 
 import androidx.test.core.app.ActivityScenario;
@@ -22,8 +23,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadows.ShadowLooper;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -81,7 +82,7 @@ public class AppTest {
                      ActivityScenario.launch(CommentActivity.intent(context, Rating.HAPPY))) {
             scenario.onActivity(activity -> {
                 ((TextView) activity.findViewById(R.id.comment)).setText("The staff wer");
-                ShadowLooper.idleMainLooper(CommentActivity.IDLE_MILLIS, java.util.concurrent.TimeUnit.MILLISECONDS);
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(CommentActivity.IDLE_MILLIS));
                 assertTrue(activity.isFinishing());
             });
         }
@@ -95,7 +96,7 @@ public class AppTest {
                      ActivityScenario.launch(CommentActivity.intent(context, Rating.HAPPY))) {
             scenario.onActivity(activity -> activity.getOnBackPressedDispatcher().onBackPressed());
         }
-        shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMinutes(5));
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(5));
         assertTrue(saved().isEmpty());
     }
 
@@ -137,7 +138,7 @@ public class AppTest {
                     String csv = new String(in.readAllBytes(), StandardCharsets.UTF_8);
                     assertEquals(4, csv.split("\r\n").length);
                     assertTrue(csv.contains("\"'=1+1\""));
-                } catch (java.io.IOException e) {
+                } catch (IOException e) {
                     throw new AssertionError(e);
                 }
             });
