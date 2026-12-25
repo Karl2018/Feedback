@@ -115,8 +115,17 @@ public class AppTest {
                 Intent confirm = shadowOf(activity).getNextStartedActivityForResult().intent;
                 assertEquals("android.app.action.CONFIRM_DEVICE_CREDENTIAL", confirm.getAction());
 
+                shadowOf(activity).clearNextStartedActivities(); // Forget the unlock screen itself
+
                 shadowOf(activity).receiveResult(confirm, Activity.RESULT_CANCELED, null);
                 assertNull("Failed unlock, no results", shadowOf(activity).getNextStartedActivity());
+
+                toolbar.getMenu().performIdentifierAction(R.id.action_results, 0);
+                confirm = shadowOf(activity).getNextStartedActivityForResult().intent;
+                shadowOf(activity).clearNextStartedActivities();
+                shadowOf(activity).receiveResult(confirm, Activity.RESULT_OK, null);
+                assertEquals(ResultsActivity.class.getName(),
+                        shadowOf(activity).getNextStartedActivity().getComponent().getClassName());
             });
         }
     }
