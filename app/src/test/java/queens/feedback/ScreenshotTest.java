@@ -26,7 +26,7 @@ import java.time.Instant;
 /** Draws each screen to app/build/screenshots. The README pictures come from here. */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = 35, qualifiers = "w411dp-h731dp-xhdpi")
+@Config(sdk = 35, qualifiers = "en-rGB-w411dp-h731dp-xhdpi")
 public class ScreenshotTest {
 
     private final Context context = ApplicationProvider.getApplicationContext();
